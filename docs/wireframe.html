@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲーム企画ワイヤーフレーム（初期案）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: #f4f4f4;
+      color: #222;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #24292f;
+      color: #fff;
+      padding: 12px 16px;
+    }
+    header h1 { font-size: 18px; margin: 0 0 8px; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid #fff;
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin-right: 8px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    section {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; font-size: 20px; }
+    h3 { font-size: 16px; margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    .idea { background: #fff4bf; color: #6c5300; border: 1px solid #e0c465; }
+    .open { background: #e8f1ff; color: #174a8b; border: 1px solid #9bbdea; }
+    .none { background: #eee; color: #555; border: 1px solid #ccc; }
+    .note {
+      border-left: 4px solid #999;
+      background: #f7f7f7;
+      padding: 8px 10px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .screen {
+      border: 2px solid #666;
+      border-radius: 8px;
+      background: #fafafa;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .screen-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #aaa;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+    }
+    .panel {
+      border: 1px solid #999;
+      border-radius: 6px;
+      background: #fff;
+      min-height: 90px;
+      padding: 10px;
+    }
+    .inventory {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .cell {
+      aspect-ratio: 1;
+      border: 1px dashed #999;
+      background: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 12px;
+      padding: 4px;
+    }
+    .large-card {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: #ffe7e7;
+      border: 1px solid #c66;
+      font-weight: bold;
+    }
+    .small-item {
+      background: #e9f8e9;
+      border: 1px solid #6a6;
+    }
+    .cards {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .card {
+      min-width: 100px;
+      height: 130px;
+      border: 2px solid #555;
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px;
+      font-size: 12px;
+    }
+    button {
+      border: 1px solid #555;
+      background: #eee;
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin: 4px 4px 4px 0;
+      font-size: 14px;
+    }
+    .battlefield {
+      position: relative;
+      height: 170px;
+      border: 2px solid #666;
+      background: linear-gradient(#f8f8f8, #eee);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .lane {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 78px;
+      border-top: 4px solid #999;
+    }
+    .unit, .enemy {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 12px;
+      border: 2px solid #555;
+      background: #fff;
+    }
+    .unit { left: 12%; top: 52px; background: #e8f1ff; }
+    .enemy { right: 12%; top: 52px; background: #ffe8e8; }
+    .arrow {
+      position: absolute;
+      right: 30%;
+      top: 70px;
+      font-size: 26px;
+      color: #555;
+    }
+    .resource {
+      border: 1px solid #999;
+      background: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    ul { padding-left: 20px; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { display: flex; overflow-x: auto; gap: 6px; }
+      nav a { margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ゲーム企画ワイヤーフレーム（初期案）</h1>
+    <nav>
+      <a href="#summary">全体整理</a>
+      <a href="#concept-a">案A: インベントリー×カード</a>
+      <a href="#concept-b">案B: 迎撃ゲーム</a>
+      <a href="#questions">未決事項</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="summary">
+      <h2>全体整理</h2>
+      <p><span class="tag none">確定なし</span><span class="tag open">方向性は未決</span></p>
+      <div class="note">
+        会議では「インベントリー管理×スレイ・ザ・スパイアライク」と「にゃんこ大戦争風の迎撃ゲーム」の2方向が並行して話された。どちらを採用するか、統合するかは未決。
+      </div>
+      <ul>
+        <li>確定した画面: なし</li>
+        <li>確定した遷移: なし</li>
+        <li>下記は画面仕様ではなく、発言内容を視覚化した概念ワイヤーフレーム</li>
+      </ul>
+    </section>
+
+    <section id="concept-a">
+      <h2>案A: インベントリー管理×カード<span class="tag idea">案</span></h2>
+      <p>インベントリー内のものがカードとして出てくる、カードの強さと占有スペースが関係する、という発言を図示したもの。</p>
+
+      <div class="screen">
+        <div class="screen-title">画面: ゲーム画面（案A・未確定）<span class="tag idea">概念図</span></div>
+        <div class="layout">
+          <div class="panel">
+            <h3>インベントリー領域（案）</h3>
+            <div class="inventory" aria-label="インベントリー領域の概念図">
+              <div class="cell large-card">強いカード<br>場所を多く使う?</div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell small-item">小さくした<br>アイテム?</div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+            </div>
+            <div class="note">マス数、アイテムの大きさ表現、配置ルールは未決。</div>
+          </div>
+          <div class="panel">
+            <h3>カード操作（案）</h3>
+            <button type="button">カードを使う（案）</button>
+            <div class="cards" aria-label="カードの概念図">
+              <div class="card"><strong>強いカード</strong><br>占有スペースが大きい?</div>
+              <div class="card"><strong>縮小カード?</strong><br>物を小さくしてアイテム化?</div>
+              <div class="card"><strong>未決カード</strong><br>効果未定</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concept-b">
+      <h2>案B: にゃんこ大戦争風の迎撃ゲーム<span class="tag idea">案</span></h2>
+      <p>一直線の戦場に敵が攻めてきて、プレイヤーが迎え撃つキャラを出しながら敵を撃破する、という発言を図示したもの。</p>
+
+      <div class="screen">
+        <div class="screen-title">画面: ゲーム画面（案B・未確定）<span class="tag idea">概念図</span></div>
+        <div class="resource">お金: 増え方は未決（時間経過方式か別方式か）</div>
+        <div class="battlefield" aria-label="一直線の戦場の概念図">
+          <div class="lane"></div>
+          <div class="unit">迎え撃つ<br>キャラ</div>
+          <div class="enemy">敵</div>
+          <div class="arrow">← 攻めてくる</div>
+        </div>
+        <button type="button">迎え撃つキャラを出す（案）</button>
+        <button type="button">キャラ選択（要否・方法は未決）</button>
+        <div class="note">出兵コスト、キャラ種類、敵の撃破条件、勝敗条件、スレイ・ザ・スパイア要素の入れ方は未決。</div>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>未決事項<span class="tag open">確認対象</span></h2>
+      <ol>
+        <li>案Aと案Bのどちらを主軸にするか、または統合するか。</li>
+        <li>「にゃんこ大戦争のスレイ・ザ・スパイア」の具体像。</li>
+        <li>お金・リソースの貯まり方。</li>
+        <li>インベントリーの中身をカードとして扱う詳細ルール。</li>
+        <li>通常のスレイ・ザ・スパイアライクに追加する要素。</li>
+        <li>対象プラットフォーム、入力方法、画面数、勝敗条件。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
